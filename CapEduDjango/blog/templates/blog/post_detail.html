@@ -1,0 +1,8 @@
+<a href="{% url 'post_list' %}">Назад</a>
+<h1>{{ article.title }}</h1>
+<small>{{ article.author }} | {{ article.created_at }}</small>
+<p>{{ article.content }}</p>
+{% if user == article.author %}
+    <a href="{% url 'post_edit' article.pk %}">Редактировать</a> |
+    <a href="{% url 'post_delete' article.pk %}">Удалить</a>
+{% endif %}

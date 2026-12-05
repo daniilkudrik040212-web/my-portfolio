@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charest="UTF-8">
+    <title>Удалить сообщение</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card p-4">
+                <h4>Подтверждение удаления</h4>
+                <p>Вы действительно хотите удалить сообщение: <strong>"{{ message.test }}"</strong>?<p>
+                <form method="POST">
+                    {% csrf_token %}
+                    <button type="submit" class="btn-danger">Да удалить</button>
+                    <a href="{% url 'chat_room' %}" class="btn btn-secondary">Отмена</a>
+                </form>
+            <div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

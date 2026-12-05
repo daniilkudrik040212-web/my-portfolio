@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Отправка форм в Django</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .field { margin-bottom: 15px; }
+        .error { color: red; font-size: 0.9em; }
+        .result { background: #e7f3fe; padding: 15px; border-radius: 5px; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <h2>Форма ввода данных</h2>
+
+    {% if submitted_data %}
+        <div class="result">
+            <h3>Данные успешно обработаны:</h3>
+            <p><strong>Имя:</strong> {{ submitted_data.name }}</p>
+            <p><strong>Возраст:</strong> {{ submitted_data.age }}</p>
+            <p><strong>Языки:</strong> {{ submitted_data.languages|join:", " }}</p>
+        </div>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        
+        {% for field in form %}
+            <div class="field">
+                <label><strong>{{ field.label }}</strong></label><br>
+                {{ field }}
+                {% if field.errors %}
+                    <div class="error">
+                        {% for error in field.errors %}
+                            <p>{{ error }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+        {% endfor %}
+
+        <button type="submit">Отправить</button>
+    </form>
+</body>
+</html>

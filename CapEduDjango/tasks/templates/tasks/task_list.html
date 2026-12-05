@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>список задач</title>
+</head>
+<body>
+    <h1>список задач</h1>
+
+    <!-- текущая дата и время-->
+     <p>сегодняшняя дата: {% now "Y-m-d H:i" %}</p>
+
+     <!--вывод списка задач-->
+    <ul>
+        {% for task in tasks %}
+            <li>{{task.title|capfirst }}</li>
+            {% empty %}
+                <li>нет задач.</li>
+            {% endfor %}
+    </ul>
+</body>
+</html>

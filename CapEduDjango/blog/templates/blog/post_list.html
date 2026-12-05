@@ -1,0 +1,13 @@
+<nav>
+    {% if user.is_authenticated %}
+        <a href="{% url 'post_create' %}">Создать статью</a> | {{ user.username }}
+        <form action="{% url 'logout' %}" method="post" style="display:inline;">{% csrf_token %}<button>Выйти</button></form>
+    {% else %}
+        <a href="{% url 'login' %}">Вход</a> | <a href="{% url 'register' %}">Регистрация</a>
+    {% endif %}
+</nav>
+<hr>
+{% for a in articles %}
+    <h3><a href="{% url 'post_detail' a.pk %}">{{ a.title }}</a></h3>
+    <small>{{ a.author }} | {{ a.created_at }}</small>
+{% endfor %}

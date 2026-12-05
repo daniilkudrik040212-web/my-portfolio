@@ -1,0 +1,12 @@
+{% extends 'tasaks/basse.html' %}
+
+{% block content %}
+<h2>форма регистрации</h2>
+<form method="post">
+    {% csrf_token %}
+    <table>
+        {{ form.as_table }}
+    </table>
+    <button type="submit">отправить</button>
+</form>
+{% endblock %}
